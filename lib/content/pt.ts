@@ -210,26 +210,27 @@ export const pt: Content = {
       "real-stiles": {
         category: "Website · E-commerce",
         summary:
-          "Loja online moçambicana multi-categoria de moda, eletrónica e casa, com envio para todo o país.",
+          "Loja online moçambicana de moda, eletrónica, beleza, desporto e casa, com base em Chimoio e envio para todo o país.",
         description:
-          "Plataforma de e-commerce em Moçambique, com catálogo por categorias e pagamento local (cartão Visa, M-Pesa e e-Mola).",
+          "Plataforma de e-commerce em Moçambique, com catálogo por categorias, pagamento local (M-Pesa, e-Mola, mKesh e cartão) e estimativa de entrega antes da compra.",
         clientIntro:
-          "A Real Stiles é uma loja online moçambicana com catálogo em várias categorias — moda, eletrónica, beleza e casa — focada em chegar a clientes em todo o país.",
+          "A Real Stiles Multi Service é uma loja online moçambicana sediada em Chimoio, na província de Manica, com catálogo em várias categorias — moda, eletrónica, beleza, desporto, criança e casa — focada em chegar a clientes em todo o país.",
         challengeHeading: "Uma loja, todas as categorias",
         problem:
-          "A marca precisava de uma loja online capaz de apresentar um catálogo muito variado de forma organizada, com métodos de pagamento adaptados ao mercado moçambicano e um canal de suporte direto para os clientes.",
+          "A marca precisava de uma loja online capaz de apresentar um catálogo muito variado de forma organizada, com métodos de pagamento adaptados ao mercado moçambicano. Como os artigos são importados, o cliente tinha também de perceber o prazo e o custo da entrega antes de confirmar a compra, e ter um canal de suporte direto.",
         solution:
-          "Foi desenvolvida uma loja online em Next.js com Firebase, com navegação por categorias, carrossel de promoções em destaque, filtros e ordenação de produtos, e pagamento com cartão Visa, M-Pesa e e-Mola. O catálogo é importado de fornecedores internacionais (Temu, Shein, AliExpress, Zara, H&M, AboutYou) através do TradeFlow, motor próprio de importação de produtos, e o suporte ao cliente é feito diretamente via WhatsApp.",
+          "Foi desenvolvida uma loja online em Next.js com Firebase, com navegação por categorias, destaques de promoções, novidades e mais vendidos, e filtros e ordenação de produtos. O pagamento é feito por M-Pesa, e-Mola, mKesh ou cartão Visa e Mastercard, e a compra pode ser concluída sem criar conta. Uma calculadora de entregas estima o custo a partir da província, da modalidade — recolha em Chimoio, levantamento em terminal ou entrega ao domicílio — e do peso do pacote, com um prazo estimado de 15 a 30 dias úteis que cobre aquisição, importação e entrega; depois da compra, o cliente acompanha a encomenda por referência. O catálogo é importado de fornecedores internacionais (Temu, Shein, AliExpress, Zara, H&M, AboutYou) através do TradeFlow, motor próprio de importação de produtos, e o suporte ao cliente é feito por WhatsApp.",
         responsibilities: [
           "Desenvolvimento frontend da loja em Next.js",
           "Base de dados e autenticação em Firebase",
           "Estrutura de navegação e catálogo por categorias",
           "Importação de catálogo de fornecedores via TradeFlow",
-          "Integração de pagamentos (cartão Visa, M-Pesa, e-Mola)",
+          "Integração de pagamentos (M-Pesa, e-Mola, mKesh e cartão)",
+          "Calculadora de entregas e acompanhamento de encomendas",
           "Integração de suporte via WhatsApp",
         ],
         result:
-          "Loja em produção, com catálogo ativo em múltiplas categorias e pagamento local integrado.",
+          "Loja em produção em realstiles.co.mz, com catálogo ativo em várias categorias, pagamento local e entregas a partir de Chimoio para todo o país.",
       },
       "agro-trades": {
         category: "Website institucional · CMS",
@@ -254,6 +255,30 @@ export const pt: Content = {
         ],
         result:
           "Site em produção em agrotrades.co.mz, bilingue e mantido pelo próprio cliente.",
+      },
+      "ml-transport": {
+        category: "Website institucional · Pedidos de orçamento",
+        summary:
+          "Site de uma empresa moçambicana de aluguer de viaturas com motorista, com pedido de orçamento por email ou WhatsApp.",
+        description:
+          "Site de página única para a ML Transport, em Marracuene, com o percurso da viatura em vídeo controlado pelo scroll e um formulário de orçamento que envia por email ou abre o WhatsApp já preenchido.",
+        clientIntro:
+          "A ML Transport é uma empresa de Marracuene, em Moçambique, que aluga viaturas com motorista para viagens e excursões, casamentos, eventos especiais e turismo.",
+        challengeHeading: "Pedir orçamento sem atrito",
+        problem:
+          "A empresa trabalhava por telefone e WhatsApp, sem presença online. Precisava de mostrar a viatura e os serviços a quem procura transporte, e de receber pedidos já com o essencial — data, rota e número de pessoas — sem obrigar o cliente a preencher um formulário longo.",
+        solution:
+          "Desenvolvi um site de página única em HTML, CSS e JavaScript, sem framework, para carregar depressa em ligações móveis. O percurso da viatura é um vídeo controlado pelo scroll, e a galeria mostra o exterior e o interior da Nissan NV350. O formulário de orçamento tem dois caminhos: enviar por email, através de um endpoint próprio com campo-armadilha contra bots e limite de envios, ou abrir o WhatsApp com o pedido já escrito. O site está alojado na Vercel.",
+        responsibilities: [
+          "Desenho e desenvolvimento do site em HTML, CSS e JavaScript",
+          "Percurso da viatura em vídeo controlado pelo scroll",
+          "Galeria do exterior e do interior da viatura",
+          "Formulário de orçamento com envio por email ou por WhatsApp",
+          "Proteção contra bots e limite de envios no endpoint de orçamento",
+          "SEO técnico e publicação na Vercel",
+        ],
+        result:
+          "Site em produção em mltransport.co.mz, com os pedidos de orçamento a chegarem por email ou por WhatsApp.",
       },
     },
   },

@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Content, Project } from "@/lib/content";
 import { ProjectVisual } from "./ProjectVisual";
 
-/** Listing card: half-width 3:2 frame, 2.17:1 source covered into it (~1.45x the frame). */
+/** Listing card: half-width 3:2 frame; a wider source is covered into it (2.17:1 is ~1.45x). */
 const cardSizes = "(min-width: 1600px) 1020px, (min-width: 768px) 72vw, 145vw";
 
 export function ProjectMedia({
@@ -18,9 +18,9 @@ export function ProjectMedia({
   allowVideo?: boolean;
   alt: Content["ui"]["alt"];
   /**
-   * Width the image is actually drawn at, not the frame's. The screenshots are
-   * wider than their frame, so object-cover scales them past it and the browser
-   * needs a larger file than the frame width suggests.
+   * Width the image is actually drawn at, not the frame's. A screenshot wider
+   * than its frame is scaled past it by object-cover, so the browser needs a
+   * larger file than the frame width suggests.
    */
   sizes?: string;
 }) {

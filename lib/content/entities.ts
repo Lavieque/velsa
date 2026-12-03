@@ -51,11 +51,13 @@ export const projectBases: ProjectBase[] = [
     pattern: "dots",
     relatedProduct: "tradeflow",
     image: "/projetos/Real-Stiles.jpg",
-    // Served from a CDN rather than the repo. f_auto:video picks AV1/WebM for
-    // browsers that support it, q_auto sets the quality and w_1280 matches the
-    // widest the player is ever rendered: 14.4 MB source down to ~5 MB.
-    video:
-      "https://res.cloudinary.com/dme5v1jdh/video/upload/f_auto:video,q_auto,w_1280/v1791666021/Real-Stiles_sxtkcn.mp4",
+    // No `video` while the only recording still shows the store's previous
+    // design; the detail page falls back to the screenshot above. To restore
+    // it, record the current store and serve the file from a CDN rather than
+    // the repo, as the old URL did:
+    // https://res.cloudinary.com/<cloud>/video/upload/f_auto:video,q_auto,w_1280/<id>.mp4
+    // f_auto:video picks AV1/WebM where the browser supports it, q_auto sets
+    // the quality, and w_1280 matches the widest the player is ever rendered.
   },
   {
     id: "agro-trades",
@@ -66,6 +68,16 @@ export const projectBases: ProjectBase[] = [
     palette: ["#3a8c2f", "#16240f"],
     pattern: "waves",
     image: "/projetos/Agro-Trades.jpg",
+  },
+  {
+    id: "ml-transport",
+    title: "ML Transport",
+    year: "2026",
+    tags: ["HTML", "CSS", "JavaScript", "Vercel"],
+    href: "https://www.mltransport.co.mz/",
+    palette: ["#f7b500", "#0d1a3a"],
+    pattern: "lines",
+    image: "/projetos/ML-Transport.jpg",
   },
 ];
 

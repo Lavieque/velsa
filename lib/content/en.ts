@@ -208,26 +208,27 @@ export const en: Content = {
       "real-stiles": {
         category: "Website · E-commerce",
         summary:
-          "A Mozambican online store spanning fashion, electronics and homeware, shipping nationwide.",
+          "A Mozambican online store spanning fashion, electronics, beauty, sport and homeware, run from Chimoio and shipping nationwide.",
         description:
-          "An e-commerce platform in Mozambique, with a category-based catalogue and local payment methods (Visa, M-Pesa and e-Mola).",
+          "An e-commerce platform in Mozambique, with a category-based catalogue, local payment methods (M-Pesa, e-Mola, mKesh and card) and a delivery estimate before checkout.",
         clientIntro:
-          "Real Stiles is a Mozambican online store with a catalogue across several categories — fashion, electronics, beauty and homeware — built to reach customers across the whole country.",
+          "Real Stiles Multi Service is a Mozambican online store based in Chimoio, in Manica province, with a catalogue across several categories — fashion, electronics, beauty, sport, kids and homeware — built to reach customers across the whole country.",
         challengeHeading: "One store, every category",
         problem:
-          "The brand needed an online store that could present a very broad catalogue in an organised way, with payment methods suited to the Mozambican market and a direct support channel for customers.",
+          "The brand needed an online store that could present a very broad catalogue in an organised way, with payment methods suited to the Mozambican market. Because the goods are imported, customers also had to see how long delivery takes and what it costs before confirming an order, and have a direct support channel.",
         solution:
-          "I built the store in Next.js with Firebase: category-based navigation, a featured promotions carousel, product filtering and sorting, and payment by Visa, M-Pesa and e-Mola. The catalogue is imported from international suppliers (Temu, Shein, AliExpress, Zara, H&M, AboutYou) through TradeFlow, my own product import engine, and customer support runs directly through WhatsApp.",
+          "I built the store in Next.js with Firebase: category-based navigation, featured promotions, new arrivals and best sellers, and product filtering and sorting. Payment runs through M-Pesa, e-Mola, mKesh or Visa and Mastercard, and an order can be completed without creating an account. A delivery calculator estimates the cost from the province, the method — collection in Chimoio, terminal pickup or delivery to the door — and the parcel weight, with an estimated 15 to 30 working days covering sourcing, import and delivery; after checkout, customers follow the order by reference. The catalogue is imported from international suppliers (Temu, Shein, AliExpress, Zara, H&M, AboutYou) through TradeFlow, my own product import engine, and customer support runs through WhatsApp.",
         responsibilities: [
           "Frontend development of the store in Next.js",
           "Database and authentication on Firebase",
           "Navigation structure and category-based catalogue",
           "Supplier catalogue import via TradeFlow",
-          "Payment integration (Visa, M-Pesa, e-Mola)",
+          "Payment integration (M-Pesa, e-Mola, mKesh and card)",
+          "Delivery calculator and order tracking",
           "WhatsApp support integration",
         ],
         result:
-          "Live in production, with an active catalogue across multiple categories and local payments integrated.",
+          "Live in production at realstiles.co.mz, with an active catalogue across several categories, local payments, and delivery from Chimoio to the whole country.",
       },
       "agro-trades": {
         category: "Corporate website · CMS",
@@ -252,6 +253,30 @@ export const en: Content = {
         ],
         result:
           "Live in production at agrotrades.co.mz, bilingual and maintained by the client themselves.",
+      },
+      "ml-transport": {
+        category: "Corporate website · Quote requests",
+        summary:
+          "A site for a Mozambican chauffeur-hire company, where a quote goes out by email or WhatsApp.",
+        description:
+          "A single-page site for ML Transport, in Marracuene, with the vehicle's journey as a scroll-driven video and a quote form that either sends an email or opens WhatsApp with the request already written.",
+        clientIntro:
+          "ML Transport is a company in Marracuene, Mozambique, renting out vehicles with a driver for trips and excursions, weddings, special events and tourism.",
+        challengeHeading: "Asking for a quote, without the friction",
+        problem:
+          "The company worked over the phone and WhatsApp, with no online presence. It needed to show the vehicle and the services to people looking for transport, and to receive requests that already carried the essentials — date, route and number of passengers — without putting a long form in the way.",
+        solution:
+          "I built a single-page site in HTML, CSS and JavaScript, with no framework, so it loads quickly over mobile connections. The vehicle's journey is a scroll-driven video, and the gallery shows the outside and the inside of the Nissan NV350. The quote form offers two paths: send it by email, through a dedicated endpoint with a honeypot field and a send limit, or open WhatsApp with the request already written. The site is hosted on Vercel.",
+        responsibilities: [
+          "Design and development of the site in HTML, CSS and JavaScript",
+          "Scroll-driven video of the vehicle's journey",
+          "Gallery of the vehicle inside and out",
+          "Quote form that sends by email or hands off to WhatsApp",
+          "Bot protection and a send limit on the quote endpoint",
+          "Technical SEO and deployment on Vercel",
+        ],
+        result:
+          "Live in production at mltransport.co.mz, with quote requests arriving by email or WhatsApp.",
       },
     },
   },

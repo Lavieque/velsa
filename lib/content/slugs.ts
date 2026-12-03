@@ -20,6 +20,7 @@ export const serviceSlugs: Record<ServiceId, LocalizedSlug> = {
 export const projectSlugs: Record<ProjectId, LocalizedSlug> = {
   "real-stiles": { pt: "real-stiles", en: "real-stiles" },
   "agro-trades": { pt: "agro-trades", en: "agro-trades" },
+  "ml-transport": { pt: "ml-transport", en: "ml-transport" },
 };
 
 export const productSlugs: Record<ProductId, LocalizedSlug> = {
