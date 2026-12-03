@@ -52,3 +52,6 @@ next-env.d.ts
 # swc native binding cache written by the dev server (see .claude/launch.json)
 /.swc-cache
 !.env.example
+
+# fonte descarregada pelo scripts/logo/build_logo.py
+/scripts/logo/.cache
