@@ -1,0 +1,173 @@
+/* Brand tokens, copied from app/globals.css so the slides and the site cannot drift. */
+:root {
+  --ink: #14100a;
+  --ink-soft: #221b12;
+  --parchment: #f3ede2;
+  --parchment-dim: #b3a996;
+  --amber: #d97b3f;
+  --amber-soft: #e9a266;
+  --line: rgba(243, 237, 226, 0.14);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--ink);
+  font-family: Archivo, system-ui, sans-serif;
+  color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Each slide is exactly one exported image: 1080x1350, the 4:5 feed format. */
+.slide {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  padding: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.slide--light { background: var(--parchment); color: var(--ink); }
+
+.wordmark {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+.wordmark span { color: var(--amber); }
+
+.eyebrow {
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber-soft);
+}
+.slide--light .eyebrow { color: #b4612c; }
+
+h1, h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+h1 { font-size: 104px; }
+h2 { font-size: 78px; }
+
+.lede {
+  margin-top: 36px;
+  font-size: 34px;
+  line-height: 1.45;
+  color: var(--parchment-dim);
+  max-width: 24ch;
+}
+.slide--light .lede { color: #5c5346; }
+
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 24px;
+  color: var(--parchment-dim);
+}
+.slide--light .foot { color: #6b6253; }
+
+.step-number {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 180px;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.swipe { font-size: 24px; color: var(--amber-soft); }
+
+.cta {
+  display: inline-block;
+  margin-top: 48px;
+  padding: 24px 48px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+/* Marks every mocked-up business as invented, so no one reads it as a real client. */
+.badge {
+  position: absolute;
+  top: 48px;
+  right: 48px;
+  padding: 10px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--parchment-dim);
+}
+.slide--light .badge { border-color: rgba(20, 16, 10, 0.2); color: #6b6253; }
+
+/* ---- Blocks used by the individual carousels ---- */
+
+/* Services, listed as they are on the site. */
+.list { margin-top: 44px; display: flex; flex-direction: column; gap: 22px; }
+.list li { list-style: none; font-size: 38px; line-height: 1.25; display: flex; gap: 20px; }
+.list li::before { content: "—"; color: var(--amber); }
+
+/* A sentence a client would actually say, answered by what it needs. */
+.quote {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 66px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.answer {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  font-size: 40px;
+  color: var(--amber-soft);
+}
+
+/* Process steps, two or three to a slide. */
+.steps { margin-top: 48px; display: flex; flex-direction: column; gap: 48px; }
+.step { display: flex; gap: 32px; align-items: baseline; }
+.step__n {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 64px;
+  color: var(--amber);
+  min-width: 110px;
+}
+.step__t { font-family: Fraunces, Georgia, serif; font-size: 52px; letter-spacing: -0.02em; }
+.step__d { margin-top: 10px; font-size: 28px; line-height: 1.4; color: var(--parchment-dim); }
+
+/* A real project screenshot, framed so it reads as a website. */
+.shot {
+  margin: 48px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+.shot img { display: block; width: 100%; }
+
+.stat { display: flex; gap: 64px; margin-top: 44px; }
+.stat__v { font-family: Fraunces, Georgia, serif; font-size: 72px; color: var(--amber); line-height: 1; }
+.stat__l { margin-top: 12px; font-size: 26px; color: var(--parchment-dim); max-width: 14ch; }
+
+/* Slide counter, so the reader knows how much is left. */
+.count { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+
+/* One numbered item to a slide: the number, the name, one sentence. */
+.num {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 140px;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 24px;
+}
+.slide--light .num { color: #b4612c; }
