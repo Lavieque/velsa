@@ -120,7 +120,10 @@ export function Footer({ locale }: { locale: Locale }) {
                       </a>
                     </li>
                   ) : (
-                    <li key={`${link.href}-${link.params?.slug ?? ""}`}>
+                    // Not `href`-plus-slug: that key reads as a path, and the RSC
+                    // payload in the HTML carries it, so Google crawled
+                    // /services/[slug]-maintenance-support and logged a 404.
+                    <li key={link.params?.slug ?? link.href}>
                       <Link
                         href={
                           link.params
