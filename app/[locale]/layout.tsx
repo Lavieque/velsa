@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Archivo } from "next/font/google";
+import { Fraunces, Archivo, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -21,6 +21,15 @@ const fraunces = Fraunces({
 const archivo = Archivo({
   variable: "--font-sans",
   subsets: ["latin"],
+});
+
+// The caption voice: eyebrows, tags, counts and meta lines. Only the two
+// weights the label class actually uses are requested, so the variable axis
+// is not downloaded for a few hundred characters of uppercase text.
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export function generateStaticParams() {
@@ -75,7 +84,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={typedLocale === "pt" ? "pt-PT" : "en"}
-      className={`${fraunces.variable} ${archivo.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="grain ambient-glow relative min-h-full flex flex-col bg-ink text-parchment font-sans">
         <NextIntlClientProvider>
@@ -89,6 +98,10 @@ export default async function LocaleLayout({
             locale={typedLocale}
             nav={content.nav}
             ctaLabel={content.ctaLabel}
+            // The typed line beside the wordmark says what the studio does.
+            // It is the published service titles, so it cannot drift from
+            // what the services page actually offers.
+            taglines={Object.values(content.services.items).map((s) => s.title)}
             ui={{
               openMenu: content.ui.openMenu,
               closeMenu: content.ui.closeMenu,

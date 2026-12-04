@@ -63,7 +63,7 @@ export default async function ProductPage({
   return (
     <section className="shell max-w-6xl pb-28 pt-36 sm:pt-44">
       <Reveal>
-        <Link href="/products" className="group inline-flex items-center gap-2 text-sm text-parchment-dim transition-colors hover:text-parchment">
+        <Link href={{ pathname: "/", hash: "products" }} className="group inline-flex items-center gap-2 text-sm text-parchment-dim transition-colors hover:text-parchment">
           <ArrowLeft
             aria-hidden
             strokeWidth={1.5}
@@ -78,7 +78,7 @@ export default async function ProductPage({
           rel="noopener noreferrer"
           className="group mt-3 inline-flex items-center gap-2"
         >
-          <h1 className="max-w-[18ch] text-balance font-display text-4xl leading-[1.05] tracking-[-0.035em] text-parchment transition-colors duration-300 group-hover:text-amber-soft sm:text-5xl">
+          <h1 className="max-w-[16ch] text-balance font-display text-[2.5rem] leading-[1.0] tracking-[-0.04em] text-parchment transition-colors duration-300 group-hover:text-amber-soft sm:text-6xl lg:text-7xl">
             {product.name}
           </h1>
           <ArrowUpRight
@@ -100,17 +100,17 @@ export default async function ProductPage({
 
       <div className="mt-14 grid gap-10 sm:grid-cols-2">
         <Reveal>
-          <h2 className="font-display text-xl text-parchment">{ui.theProblem}</h2>
+          <h2 className="label label-mark text-parchment">{ui.theProblem}</h2>
           <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-parchment-dim">{product.problem}</p>
         </Reveal>
         <Reveal>
-          <h2 className="font-display text-xl text-parchment">{ui.valueProposition}</h2>
+          <h2 className="label label-mark text-parchment">{ui.valueProposition}</h2>
           <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-parchment-dim">{product.valueProposition}</p>
         </Reveal>
       </div>
 
       <Reveal className="mt-14">
-        <h2 className="font-display text-xl text-parchment">{ui.keyFeatures}</h2>
+        <h2 className="label label-mark text-parchment">{ui.keyFeatures}</h2>
         <ul className="mt-4 space-y-2">
           {product.features.map((feature) => (
             <li key={feature} className="flex gap-4 text-pretty leading-relaxed text-parchment-dim">
@@ -122,7 +122,7 @@ export default async function ProductPage({
       </Reveal>
 
       <Reveal className="mt-14">
-        <h2 className="font-display text-xl text-parchment">{ui.technologies}</h2>
+        <h2 className="label label-mark text-parchment">{ui.technologies}</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {product.tags.map((tag) => (
             <li
@@ -137,7 +137,7 @@ export default async function ProductPage({
 
       {relatedProject && (
         <Reveal className="mt-14 rounded-2xl border border-line p-8">
-          <h2 className="text-xs uppercase tracking-[0.16em] text-amber-soft">
+          <h2 className="label text-amber-soft">
             {ui.usedInProduction}
           </h2>
           <p className="mt-3 font-display text-xl text-parchment">{relatedProject.title}</p>

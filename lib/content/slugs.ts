@@ -26,6 +26,7 @@ export const projectSlugs: Record<ProjectId, LocalizedSlug> = {
 export const productSlugs: Record<ProductId, LocalizedSlug> = {
   tradeflow: { pt: "tradeflow", en: "tradeflow" },
   domios: { pt: "domios", en: "domios" },
+  simen: { pt: "simen", en: "simen" },
 };
 
 const byKind = {

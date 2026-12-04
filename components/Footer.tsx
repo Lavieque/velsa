@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { PixelWordmark } from "./PixelWordmark";
 import type { AppPathname } from "@/i18n/routing";
 import {
   getContent,
@@ -62,14 +63,23 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="border-t border-line">
+      {/* The name, one last time, at the size the brand never gets anywhere
+          else on the page — and the only thing on the site a reader can put
+          their hands into. */}
+      <div className="shell pt-20 sm:pt-28">
+        <div className="h-[22vw] max-h-64 min-h-28 w-full">
+          <PixelWordmark text={profile.brandShort} />
+        </div>
+      </div>
+
       <div className="shell py-16 sm:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 border-t border-line pt-16 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr_1fr]">
           <div>
             <span className="font-display text-xl text-parchment">
               {profile.brandShort}
               <span className="text-amber">.</span>
             </span>
-            <p className="mt-2 max-w-xs text-sm text-parchment-dim">
+            <p className="label mt-3 max-w-xs text-parchment-dim">
               {content.profile.tagline}
             </p>
             <ul className="mt-5 space-y-2.5 text-sm text-parchment-dim">
@@ -105,7 +115,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
           {columns.map((column) => (
             <div key={column.title}>
-              <h3 className="text-sm text-parchment">{column.title}</h3>
+              <h3 className="label text-parchment">{column.title}</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-parchment-dim">
                 {column.links.map((link) =>
                   "external" in link ? (
@@ -143,7 +153,7 @@ export function Footer({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <p className="tnum mt-16 border-t border-line pt-8 text-xs text-parchment-dim">
+        <p className="label mt-16 border-t border-line pt-8 text-parchment-dim">
           © {new Date().getFullYear()} {profile.brand}.
         </p>
       </div>

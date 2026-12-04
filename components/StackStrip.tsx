@@ -1,5 +1,6 @@
 import { getContent, type Locale } from "@/lib/content";
 import { Reveal } from "./Reveal";
+import { SectionLabel } from "./SectionLabel";
 
 /**
  * The first thing a technical buyer looks for is the stack. It is already
@@ -13,9 +14,7 @@ export function StackStrip({ locale }: { locale: Locale }) {
   return (
     <section className="border-y border-line">
       <div className="shell flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:gap-12">
-        <p className="shrink-0 text-xs uppercase tracking-[0.18em] text-parchment-dim">
-          {about.stackHeadline}
-        </p>
+        <SectionLabel className="shrink-0">{about.stackHeadline}</SectionLabel>
 
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
           {items.map((item, i) => (
@@ -23,7 +22,7 @@ export function StackStrip({ locale }: { locale: Locale }) {
               {i > 0 && (
                 <span aria-hidden className="h-1 w-1 rounded-full bg-amber/50" />
               )}
-              <span className="text-sm text-parchment">{item}</span>
+              <span className="label text-parchment">{item}</span>
             </Reveal>
           ))}
         </ul>

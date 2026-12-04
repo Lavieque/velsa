@@ -1,14 +1,20 @@
 import Image from "next/image";
 import { getContent, profile, type Locale } from "@/lib/content";
 import { Reveal } from "./Reveal";
+import { SectionLabel } from "./SectionLabel";
 import { SplitWords } from "./SplitWords";
 
 export function AboutBrand({ locale }: { locale: Locale }) {
-  const { about } = getContent(locale);
+  const content = getContent(locale);
+  const { about } = content;
 
   return (
-    <section className="shell pt-36 pb-16 sm:pt-44">
-      <h1 className="max-w-[20ch] text-balance font-display text-4xl leading-[1.05] tracking-[-0.035em] text-parchment sm:text-5xl lg:text-6xl">
+    <section className="shell pb-16 pt-40 sm:pt-48">
+      <Reveal as="p" reveal="load" className="label label-mark mb-8 text-parchment-dim">
+        {content.profile.tagline}
+      </Reveal>
+
+      <h1 className="max-w-[16ch] text-balance font-display text-[2.75rem] leading-[0.98] tracking-[-0.045em] text-parchment sm:text-6xl lg:text-[5.25rem]">
         <SplitWords text={about.brandHeadline} />
       </h1>
 
@@ -44,10 +50,11 @@ export function AboutFounder({ locale }: { locale: Locale }) {
 
           <div>
             <Reveal>
-              <h2 className="font-display text-3xl leading-tight tracking-[-0.02em] text-parchment sm:text-4xl">
+              <SectionLabel>{content.sectionLabels.founder}</SectionLabel>
+              <h2 className="mt-6 font-display text-3xl leading-tight tracking-[-0.025em] text-parchment sm:text-5xl">
                 {profile.founderName}
               </h2>
-              <p className="mt-2 text-parchment-dim">{content.profile.founderRole}</p>
+              <p className="label mt-3 text-amber-soft">{content.profile.founderRole}</p>
             </Reveal>
 
             <div className="mt-8 max-w-[65ch] space-y-5">

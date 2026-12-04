@@ -24,14 +24,12 @@ export function Technologies({ locale }: { locale: Locale }) {
                 aria-hidden
                 className="rule-draw absolute inset-x-0 bottom-0 h-px bg-line"
               />
-              <dt className="text-sm uppercase tracking-[0.14em] text-parchment-dim">
-                {group.category}
-              </dt>
+              <dt className="label text-parchment-dim">{group.category}</dt>
               <dd className="flex flex-wrap gap-x-2 gap-y-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-line px-3 py-1 text-sm text-parchment"
+                    className="label rounded-full border border-line px-3 py-1 text-parchment"
                   >
                     {item}
                   </span>

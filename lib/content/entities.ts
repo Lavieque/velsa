@@ -102,4 +102,15 @@ export const productBases: ProductBase[] = [
     logoKey: "domios",
     logoBg: "#0f3f34",
   },
+  {
+    id: "simen",
+    name: "Simen",
+    tags: [".NET", "Blazor", ".NET MAUI", "PostgreSQL", "Docker"],
+    palette: ["#8fb89f", "#24352e"],
+    pattern: "waves",
+    href: "https://simen.pt/",
+    logoKey: "simen",
+    // The product's own ground colour; its mark is drawn for a light surface.
+    logoBg: "#fbf1e4",
+  },
 ];
