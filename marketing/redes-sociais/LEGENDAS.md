@@ -35,7 +35,7 @@ neutro, sem primeira pessoa, e trata o leitor por «você», como o site.
 2. «A tecnologia vem depois do problema.»
 3. «Websites, software, APIs, integrações e automação.»
 4. «Soluções à medida, não templates.»
-5. Fundo claro: «Fale sobre o seu projeto», com velsadigital.com e o email.
+5. Fundo claro: «Fale sobre o seu projeto», com velsadigital.com, o email e o telefone.
 
 ---
 
@@ -73,7 +73,7 @@ neutro, sem primeira pessoa, e trata o leitor por «você», como o site.
 6. 05 — Software à Medida: sistemas desenvolvidos para as necessidades do negócio.
 7. 06 — Manutenção e Evolução: correção, melhoria e evolução de aplicações existentes.
 8. 07 — Consultoria Tecnológica: apoio na estratégia e na escolha da tecnologia.
-9. Fundo claro: «Qual destes resolve o seu problema?», com velsadigital.com e o email.
+9. Fundo claro: «Qual destes resolve o seu problema?», com velsadigital.com, o email e o telefone.
 
 ---
 
@@ -109,7 +109,7 @@ neutro, sem primeira pessoa, e trata o leitor por «você», como o site.
 5. 04 — Testar: validar funcionalidades, desempenho e comportamento.
 6. 05 — Entregar: colocar a solução em produção.
 7. 06 — Evoluir: manutenção, melhorias e novas funcionalidades.
-8. Fundo claro: «A entrega não é o fim», com velsadigital.com e o email.
+8. Fundo claro: «A entrega não é o fim», com velsadigital.com, o email e o telefone.
 
 ---
 
@@ -145,14 +145,14 @@ O mais fácil de comentar: cada slide é uma frase que o leitor reconhece como s
 4. 03 — «Precisamos de um sistema adaptado ao nosso negócio.» Resposta: software à medida.
 5. 04 — «Temos demasiada informação espalhada.» Resposta: bases de dados e centralização.
 6. 05 — «Precisamos de melhorar a nossa presença online.» Resposta: website ou plataforma web.
-7. Fundo claro: «Qual delas é a sua?», com velsadigital.com e o email.
+7. Fundo claro: «Qual delas é a sua?», com velsadigital.com, o email e o telefone.
 
 ---
 
 ## Antes de publicar
 
-- Confirma o email do último slide: está escrito na imagem e não se corrige depois
-  de publicar. O telefone não aparece nos cards, de propósito.
+- Confirma o email e o telefone do último slide (+351 912 250 143, também
+  WhatsApp): estão escritos na imagem e não se corrigem depois de publicar.
 - O LinkedIn corta o texto ao fim de cerca de 200 caracteres; a primeira linha de
   cada legenda foi escrita para funcionar sozinha.
 - As etiquetas podem ir no primeiro comentário, se preferires a legenda limpa.
