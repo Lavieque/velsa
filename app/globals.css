@@ -25,6 +25,7 @@
   --color-line-strong: var(--color-line-strong);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 * {
@@ -420,4 +421,374 @@ a {
 .underline-draw:hover,
 .underline-draw:focus-visible {
   background-size: 100% 1px;
+}
+
+/* ---------------------------------------------------------------------------
+   Monospaced labels
+
+   Every eyebrow, tag, count and meta line on the site is monospaced and
+   tracked out. It is one class rather than six utilities per element because
+   the whole point is that they are the same voice wherever they appear — a
+   caption layer sitting under the display type, never competing with it.
+   --------------------------------------------------------------------------- */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .label {
+    font-size: 0.75rem;
+  }
+}
+
+/* The section mark that opens each band. A glyph rather than a bullet: it
+   reads as a typographic pilcrow for the section, not as a list item. */
+.label-mark::before {
+  content: "\25A5";
+  margin-inline-end: 0.75em;
+  color: var(--color-amber);
+}
+
+/* ---------------------------------------------------------------------------
+   Marquee
+
+   Two identical tracks slide left by exactly one track width, so the moment
+   the first has left the box the second is where it started. The seam is
+   therefore never visible and no script measures anything.
+
+   `width: max-content` on each track is what makes that true: the translation
+   is -100% of a track, and a track that shrank to the flex line would make
+   that distance wrong.
+   --------------------------------------------------------------------------- */
+
+@keyframes marquee-slide {
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  /* Fades into the page at both ends instead of being cut by the viewport. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--marquee-gap, 3rem);
+  width: max-content;
+  padding-inline-end: var(--marquee-gap, 3rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-slide var(--marquee-duration, 42s) linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Zoom reveal
+
+   A band that grows out of the page as it is scrolled through, rather than
+   arriving at a fixed size. The scale is small on purpose: anything past a
+   few percent reads as a jolt at the moment the element settles, and the
+   element is already carrying the rise from `reveal-rise`.
+   --------------------------------------------------------------------------- */
+
+@keyframes zoom-in {
+  from {
+    opacity: 0.35;
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .zoom-reveal {
+      animation: zoom-in linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 36%;
+      transform-origin: center top;
+    }
+
+    /* A statement held still while the page moves past it. The text is the
+       section, so it earns the whole screen rather than scrolling by in the
+       middle of a band of other content. */
+    .pin-fade {
+      animation: pin-fade linear both;
+      animation-timeline: view();
+      animation-range: entry 20% exit 80%;
+    }
+  }
+}
+
+@keyframes pin-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+  }
+  22%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -2rem, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll cue
+   --------------------------------------------------------------------------- */
+
+@keyframes cue-fall {
+  0% {
+    transform: scaleY(0);
+    transform-origin: center top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: center top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: center bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: center bottom;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cue-line {
+    animation: cue-fall 2.4s var(--ease-out-expo) infinite;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Accordion
+
+   Built on `<details>`, so a question is open to find-in-page, to a keyboard
+   and to a browser with no support for the interpolation below — which then
+   simply opens with no transition rather than not opening at all.
+   --------------------------------------------------------------------------- */
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 0.45s var(--ease-out-expo);
+}
+
+details[open] .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-panel > * {
+  min-height: 0;
+}
+
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-sign {
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+details[open] .accordion-sign {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-panel,
+  .accordion-panel *,
+  details > summary,
+  .accordion-sign {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Horizontal gallery
+
+   Snap points rather than a carousel: the reader drags, flicks or tabs
+   through it with the browser's own scrolling, and there is no script
+   deciding where a slide should stop.
+   --------------------------------------------------------------------------- */
+
+.rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > * {
+  scroll-snap-align: center;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------------------
+   The service drawings
+   ---------------------------------------------------------------------------
+   Each service is drawn rather than photographed, and the drawing moves:
+   traffic runs along the integration's wires, the automation's pipeline
+   carries a pulse, the monitor keeps a heartbeat. The motion is what tells
+   the reader the thing is running, which no still of a server room ever did.
+
+   Every loop is slow, small and endless — nothing starts, so nothing has to
+   be triggered when a panel fades in, and a panel that is faded out costs
+   only a composited transform. With reduced motion asked for, none of it
+   runs and the drawings stand still.
+   --------------------------------------------------------------------------- */
+
+@keyframes sv-flow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes sv-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sv-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sv-grow {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sv-trace {
+  0% {
+    stroke-dashoffset: var(--sv-len, 520);
+  }
+  55%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sv-sweep {
+  0% {
+    transform: translateX(-18%);
+    opacity: 0;
+  }
+  18%,
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(118%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Traffic along a wire. */
+  .sv-flow {
+    stroke-dasharray: 8 14;
+    animation: sv-flow 1.6s linear infinite;
+  }
+
+  /* A node that is doing something. */
+  .sv-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sv-pulse 2.6s var(--ease-out-expo, ease-in-out) infinite;
+  }
+
+  /* A caret, waiting to be typed into. */
+  .sv-blink {
+    animation: sv-blink 1.1s steps(1, end) infinite;
+  }
+
+  /* A reading that keeps being taken. */
+  .sv-grow {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: sv-grow 3.4s ease-in-out infinite;
+  }
+
+  /* A line that keeps being drawn. */
+  .sv-trace {
+    stroke-dasharray: var(--sv-len, 520);
+    animation: sv-trace 4.2s ease-in-out infinite;
+  }
+
+  /* Something passing over the surface. */
+  .sv-sweep {
+    transform-box: fill-box;
+    animation: sv-sweep 5.2s ease-in-out infinite;
+  }
+
+  .sv-delay-1 {
+    animation-delay: 0.35s;
+  }
+  .sv-delay-2 {
+    animation-delay: 0.7s;
+  }
+  .sv-delay-3 {
+    animation-delay: 1.05s;
+  }
+  .sv-delay-4 {
+    animation-delay: 1.4s;
+  }
+  .sv-delay-5 {
+    animation-delay: 1.75s;
+  }
 }

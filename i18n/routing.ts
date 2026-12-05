@@ -11,11 +11,9 @@ export const routing = defineRouting({
   localePrefix: "always",
   pathnames: {
     "/": "/",
-    "/services": { pt: "/servicos", en: "/services" },
     "/services/[slug]": { pt: "/servicos/[slug]", en: "/services/[slug]" },
     "/projects": { pt: "/projetos", en: "/projects" },
     "/projects/[slug]": { pt: "/projetos/[slug]", en: "/projects/[slug]" },
-    "/products": { pt: "/produtos", en: "/products" },
     "/products/[slug]": { pt: "/produtos/[slug]", en: "/products/[slug]" },
     "/about": { pt: "/sobre", en: "/about" },
     "/contact": { pt: "/contacto", en: "/contact" },

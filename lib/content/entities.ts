@@ -7,9 +7,9 @@ export const profile = {
   founderName: "Virgílio José",
   email: "geral@velsadigital.com",
   phone: {
-    display: "+351 935 759 681",
-    tel: "+351935759681",
-    whatsapp: "https://wa.me/351935759681",
+    display: "+351 912 250 143",
+    tel: "+351912250143",
+    whatsapp: "https://wa.me/351912250143",
   },
   socials: [
     {
@@ -101,5 +101,16 @@ export const productBases: ProductBase[] = [
     href: "https://www.domios.pt",
     logoKey: "domios",
     logoBg: "#0f3f34",
+  },
+  {
+    id: "simen",
+    name: "Simen",
+    tags: [".NET", "Blazor", ".NET MAUI", "PostgreSQL", "Docker"],
+    palette: ["#8fb89f", "#24352e"],
+    pattern: "waves",
+    href: "https://simen.pt/",
+    logoKey: "simen",
+    // The product's own ground colour; its mark is drawn for a light surface.
+    logoBg: "#fbf1e4",
   },
 ];

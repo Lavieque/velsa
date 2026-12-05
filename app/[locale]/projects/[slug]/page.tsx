@@ -78,7 +78,7 @@ export default async function ProjectPage({
           rel="noopener noreferrer"
           className="group mt-3 inline-flex items-center gap-2"
         >
-          <h1 className="max-w-[18ch] text-balance font-display text-4xl leading-[1.05] tracking-[-0.035em] text-parchment transition-colors duration-300 group-hover:text-amber-soft sm:text-5xl">
+          <h1 className="max-w-[16ch] text-balance font-display text-[2.5rem] leading-[1.0] tracking-[-0.04em] text-parchment transition-colors duration-300 group-hover:text-amber-soft sm:text-6xl lg:text-7xl">
             {project.title}
           </h1>
           <ArrowUpRight
@@ -111,17 +111,17 @@ export default async function ProjectPage({
 
       <div className="mt-14 grid gap-10 sm:grid-cols-2">
         <Reveal>
-          <h2 className="font-display text-xl text-parchment">{project.challengeHeading}</h2>
+          <h2 className="label label-mark text-parchment">{project.challengeHeading}</h2>
           <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-parchment-dim">{project.problem}</p>
         </Reveal>
         <Reveal>
-          <h2 className="font-display text-xl text-parchment">{ui.theSolution}</h2>
+          <h2 className="label label-mark text-parchment">{ui.theSolution}</h2>
           <p className="mt-3 max-w-[62ch] text-pretty leading-relaxed text-parchment-dim">{project.solution}</p>
         </Reveal>
       </div>
 
       <Reveal className="mt-14">
-        <h2 className="font-display text-xl text-parchment">{ui.responsibility}</h2>
+        <h2 className="label label-mark text-parchment">{ui.responsibility}</h2>
         <ul className="mt-4 space-y-2">
           {project.responsibilities.map((item) => (
             <li key={item} className="flex gap-4 text-pretty leading-relaxed text-parchment-dim">
@@ -133,7 +133,7 @@ export default async function ProjectPage({
       </Reveal>
 
       <Reveal className="mt-14">
-        <h2 className="font-display text-xl text-parchment">{ui.technologies}</h2>
+        <h2 className="label label-mark text-parchment">{ui.technologies}</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li
@@ -147,7 +147,7 @@ export default async function ProjectPage({
       </Reveal>
 
       <Reveal className="mt-14 rounded-2xl border border-line bg-ink-soft p-8">
-        <h2 className="font-display text-xl text-parchment">{ui.result}</h2>
+        <h2 className="label label-mark text-parchment">{ui.result}</h2>
         <p className="mt-3 leading-relaxed text-amber-soft">{project.result}</p>
       </Reveal>
 
@@ -159,7 +159,7 @@ export default async function ProjectPage({
             </div>
           )}
           <div>
-            <h2 className="text-xs uppercase tracking-[0.16em] text-amber-soft">
+            <h2 className="label text-amber-soft">
               {ui.ownProductUsedHere}
             </h2>
             <p className="mt-3 font-display text-xl text-parchment">{relatedProduct.name}</p>

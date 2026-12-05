@@ -6,9 +6,7 @@ import { absoluteUrl } from "@/lib/site";
 
 const staticRoutes: AppPathname[] = [
   "/",
-  "/services",
   "/projects",
-  "/products",
   "/about",
   "/contact",
   "/privacy",

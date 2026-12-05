@@ -13,7 +13,7 @@ export const serviceIds = [
   "consulting",
 ] as const;
 export const projectIds = ["real-stiles", "agro-trades", "ml-transport"] as const;
-export const productIds = ["tradeflow", "domios"] as const;
+export const productIds = ["tradeflow", "domios", "simen"] as const;
 
 export type ServiceId = (typeof serviceIds)[number];
 export type ProjectId = (typeof projectIds)[number];
@@ -64,7 +64,7 @@ export type ProductBase = {
   pattern: Pattern;
   href: string;
   relatedProject?: ProjectId;
-  logoKey?: "domios" | "tradeflow";
+  logoKey?: "domios" | "tradeflow" | "simen";
   logoBg?: string;
   logoImage?: string;
 };
@@ -178,10 +178,34 @@ export type Content = {
     };
   };
   ctaFinal: { headline: string; subhead: string; cta: string };
+  /**
+   * The monospaced mark that opens each band of the home page. They live in
+   * the dictionary rather than in the components because they are read text
+   * in two languages, not decoration.
+   */
+  sectionLabels: Record<
+    | "stack"
+    | "founder"
+    | "problems"
+    | "services"
+    | "process"
+    | "work"
+    | "products"
+    | "faq"
+    | "contact",
+    string
+  >;
+  faq: {
+    headline: string;
+    intro: string;
+    items: { question: string; answer: string }[];
+  };
   ui: {
     openMenu: string;
     closeMenu: string;
     switchLanguage: string;
+    /** Points at the next screen from the hero. Decorative, so never read out. */
+    scrollCue: string;
     backToServices: string;
     backToProjects: string;
     backToProducts: string;

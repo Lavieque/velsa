@@ -5,7 +5,7 @@ export function Timeline({ locale }: { locale: Locale }) {
   const { about } = getContent(locale);
 
   return (
-    <section className="shell py-24 sm:py-32">
+    <section className="shell border-t border-line py-24 sm:py-32">
       <Reveal className="max-w-2xl">
         <h2 className="text-balance font-display text-3xl leading-tight tracking-[-0.02em] text-parchment sm:text-4xl">
           {about.timelineHeadline}
@@ -28,7 +28,7 @@ export function Timeline({ locale }: { locale: Locale }) {
               aria-hidden
               className="absolute -left-[2.3rem] top-2 h-2.5 w-2.5 rounded-full bg-amber ring-4 ring-ink"
             />
-            <span className="tnum text-sm text-parchment-dim">{item.period}</span>
+            <span className="label text-amber-soft">{item.period}</span>
             <h3 className="mt-1.5 font-display text-xl text-parchment">
               {item.role} — {item.org}
             </h3>

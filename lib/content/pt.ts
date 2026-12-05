@@ -284,7 +284,7 @@ export const pt: Content = {
   },
 
   products: {
-    headline: "Produtos que construí.",
+    headline: "Produtos.",
     intro:
       "Além de desenvolver soluções para clientes, crio os meus próprios produtos digitais para resolver problemas específicos.",
     cta: "Ver todos os produtos",
@@ -315,6 +315,22 @@ export const pt: Content = {
           "Receitas sugeridas a partir do que já está na despensa",
           "Listas de compras integradas com o catálogo",
           "Preços, promoções e histórico de várias cadeias portuguesas",
+        ],
+      },
+      simen: {
+        category: "Rotinas e brincadeiras para famílias",
+        headline: "A rotina da noite e a brincadeira do dia, prontas à chegada a casa.",
+        problem:
+          "Às 18h, cansados e com uma criança ao colo, cada decisão pesa: a que horas começa o banho, o que fazer até ao jantar, que brincadeira não obriga a ir às compras. O plano da creche fica esquecido num papel e as ideias que há online pedem materiais que não existem em casa.",
+        valueProposition:
+          "O Simen propõe, para crianças dos 0 aos 6 anos, a rotina da noite com a duração de cada passo e ancorada na hora de dormir, e uma brincadeira curta por dia, feita com os materiais que já estão em casa e alinhada com o plano da creche. Quando o dia aperta, corta passos opcionais em vez de empurrar o sono: é um companheiro calmo, sem percentis, pontuações nem comparações.",
+        features: [
+          "Rotina da noite com a duração de cada passo e ancorada na hora de dormir",
+          "Uma brincadeira por dia, passo a passo, a partir dos materiais que há em casa",
+          "Plano da creche lido de texto, PDF ou fotografia, e confirmado pela família",
+          "Plano semanal proposto ao domingo, com estação, previsão do tempo e luz do dia",
+          "História de notas, marcos e tendência de ecrã, exportável para o pediatra",
+          "Multitenant desde o primeiro dia: cada família isolada, com row-level security no PostgreSQL",
         ],
       },
     },
@@ -403,10 +419,50 @@ export const pt: Content = {
     cta: "Falar comigo",
   },
 
+  sectionLabels: {
+    stack: "Stack",
+    founder: "Quem está do outro lado",
+    problems: "O ponto de partida",
+    services: "O que faço",
+    process: "Como trabalho",
+    work: "Trabalho selecionado",
+    products: "Produtos próprios",
+    faq: "Perguntas frequentes",
+    contact: "Começar um projeto",
+  },
+
+  faq: {
+    headline: "Respostas diretas.",
+    intro: "O que me perguntam antes de avançarmos.",
+    items: [
+      {
+        question: "Como começa um projeto?",
+        answer:
+          "Começa por uma conversa sobre o problema, não sobre tecnologia. Só depois de perceber o negócio, o problema e os objetivos é que definimos requisitos, arquitetura e abordagem técnica.",
+      },
+      {
+        question: "Trabalha com quem já tem um sistema a funcionar?",
+        answer:
+          "Sim. Grande parte do trabalho são integrações entre sistemas que já existem, automação de processos e evolução de aplicações em produção — não é preciso deitar nada fora para melhorar o que já tem.",
+      },
+      {
+        question: "O que acontece depois da entrega?",
+        answer:
+          "A entrega não é o fim. A última etapa do processo é evoluir: manutenção, melhorias e novas funcionalidades à medida que o negócio muda.",
+      },
+      {
+        question: "Quem vai estar a trabalhar no projeto?",
+        answer:
+          "Eu. Respondo pessoalmente a todos os pedidos e sou quem desenvolve a solução, por isso não há nada que se perca entre quem ouve o problema e quem escreve o código.",
+      },
+    ],
+  },
+
   ui: {
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     switchLanguage: "Mudar idioma",
+    scrollCue: "Rolar",
     backToServices: "Todos os serviços",
     backToProjects: "Todos os projetos",
     backToProducts: "Todos os produtos",
@@ -472,7 +528,7 @@ export const pt: Content = {
     },
     products: {
       title: "Produtos",
-      description: "Produtos digitais próprios: TradeFlow e DomiOS.",
+      description: "Produtos digitais próprios: TradeFlow, DomiOS e Simen.",
     },
     about: {
       title: "Sobre",

@@ -11,6 +11,9 @@ export function ProjectMedia({
   allowVideo = false,
   alt,
   sizes = cardSizes,
+  fit = "cover",
+  position = "center",
+  quality = 90,
 }: {
   project: Project;
   priority?: boolean;
@@ -23,6 +26,11 @@ export function ProjectMedia({
    * larger file than the frame width suggests.
    */
   sizes?: string;
+  /** `contain` shows the whole screenshot instead of cropping it. */
+  fit?: "cover" | "contain";
+  /** Where a cropped screenshot is anchored. `top` keeps the page header. */
+  position?: "center" | "top";
+  quality?: 75 | 90 | 95;
 }) {
   if (allowVideo && project.video) {
     return (
@@ -48,8 +56,10 @@ export function ProjectMedia({
         alt={alt.projectScreenshot(project.title)}
         fill
         sizes={sizes}
-        quality={90}
-        className="object-cover"
+        quality={quality}
+        className={`${fit === "contain" ? "object-contain" : "object-cover"} ${
+          position === "top" ? "object-top" : ""
+        }`}
         priority={priority}
       />
     );

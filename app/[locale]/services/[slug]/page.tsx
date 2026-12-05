@@ -63,7 +63,7 @@ export default async function ServicePage({
   return (
     <section className="shell max-w-6xl pb-28 pt-36 sm:pt-44">
       <Reveal>
-        <Link href="/services" className="group inline-flex items-center gap-2 text-sm text-parchment-dim transition-colors hover:text-parchment">
+        <Link href={{ pathname: "/", hash: "services" }} className="group inline-flex items-center gap-2 text-sm text-parchment-dim transition-colors hover:text-parchment">
           <ArrowLeft
             aria-hidden
             strokeWidth={1.5}
@@ -80,12 +80,15 @@ export default async function ServicePage({
           title={service.title}
           alt={ui.alt}
           priority
+          // It is the page's hero, 21:9 and edge to edge: the default 75
+          // leaves the photograph soft at that width.
+          quality={90}
           className="h-full w-full rounded-2xl"
         />
       </Reveal>
 
       <Reveal className="mt-10">
-        <h1 className="font-display text-4xl leading-tight text-parchment sm:text-5xl">
+        <h1 className="max-w-[16ch] text-balance font-display text-[2.5rem] leading-[1.0] tracking-[-0.04em] text-parchment sm:text-6xl lg:text-7xl">
           {service.title}
         </h1>
         <p className="mt-5 max-w-[58ch] text-pretty text-lg leading-relaxed text-parchment-dim">
@@ -98,7 +101,7 @@ export default async function ServicePage({
       </Reveal>
 
       <Reveal className="mt-14">
-        <h2 className="font-display text-xl text-parchment">{ui.whatsIncluded}</h2>
+        <h2 className="label label-mark text-parchment">{ui.whatsIncluded}</h2>
         <ul className="mt-4 space-y-2">
           {service.includes.map((item) => (
             <li key={item} className="flex gap-4 text-pretty leading-relaxed text-parchment-dim">
@@ -110,7 +113,7 @@ export default async function ServicePage({
       </Reveal>
 
       <Reveal className="mt-14">
-        <h2 className="font-display text-xl text-parchment">{ui.advantages}</h2>
+        <h2 className="label label-mark text-parchment">{ui.advantages}</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {service.benefits.map((benefit) => (
             <li
@@ -125,7 +128,7 @@ export default async function ServicePage({
 
       {relatedProject && (
         <Reveal className="mt-14 rounded-2xl border border-line p-8">
-          <h2 className="text-xs uppercase tracking-[0.16em] text-amber-soft">
+          <h2 className="label text-amber-soft">
             {ui.caseStudy}
           </h2>
           <p className="mt-3 font-display text-xl text-parchment">{relatedProject.title}</p>

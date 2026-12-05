@@ -6,6 +6,7 @@ import Script from "next/script";
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { contactLimits, type ContactErrorCode } from "@/lib/contact-schema";
 import type { Content } from "@/lib/content";
+import { ContactDetails } from "./ContactDetails";
 import { Reveal } from "./Reveal";
 import { Select } from "./Select";
 
@@ -32,18 +33,26 @@ type Status =
   | { state: "error"; code: ContactErrorCode | "network" };
 
 const fieldClass =
-  "rounded-lg border border-line bg-transparent px-4 py-3 text-parchment outline-none transition-colors focus:border-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
+  "rounded-lg border border-line bg-transparent px-3.5 py-2.5 text-parchment outline-none transition-colors focus:border-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber";
 
 export function Contact({
   contact,
   email,
   phone: phoneContact,
   socials,
+  variant = "page",
 }: {
   contact: Content["contact"];
   email: string;
   phone: { display: string; tel: string; whatsapp: string };
   socials: { label: string; href: string }[];
+  /**
+   * `page` is the contact page: the ways of reaching me on the left, the
+   * form on the right, in its own band. `aside` is the form alone, for
+   * where something else — the closing call on the home page — already
+   * supplies the column beside it and the heading above it.
+   */
+  variant?: "page" | "aside";
 }) {
   const { form } = contact;
   const [name, setName] = useState("");
@@ -130,8 +139,10 @@ export function Contact({
     resetCaptcha();
   }
 
+  const page = variant === "page";
+
   return (
-    <section className="shell pb-28 sm:pb-36">
+    <section className={page ? "shell pb-28 sm:pb-36" : ""}>
       {turnstileSiteKey ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -139,54 +150,26 @@ export function Contact({
           onReady={() => setScriptReady(true)}
         />
       ) : null}
-      <div className="grid gap-16 md:grid-cols-2 md:gap-20">
+      <div className={page ? "grid gap-16 md:grid-cols-2 md:gap-20" : ""}>
+        {page && (
         <Reveal>
-          <p className="max-w-[48ch] text-pretty leading-relaxed text-parchment-dim">{contact.subhead}</p>
-
-          <a
-            href={`mailto:${email}`}
-            className="underline-draw mt-8 inline-block font-display text-2xl text-amber-soft sm:text-3xl"
-          >
-            {email}
-          </a>
-
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-parchment">
-            <a href={`tel:${phoneContact.tel}`} className="underline-draw tnum">
-              {phoneContact.display}
-            </a>
-            <span className="-ml-3 text-xs text-parchment-dim">{contact.phoneNote}</span>
-            <a
-              href={phoneContact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline-draw"
-            >
-              WhatsApp
-            </a>
-          </div>
-
-          <div className="mt-10 flex gap-6">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-draw text-sm text-parchment-dim hover:text-parchment"
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
+          {/* The intro is said once, by the page header above. */}
+          <ContactDetails
+            email={email}
+            phone={phoneContact}
+            phoneNote={contact.phoneNote}
+            socials={socials}
+          />
         </Reveal>
+        )}
 
         <Reveal
           as="form"
           onSubmit={handleSubmit}
-          className="relative flex flex-col gap-5 rounded-2xl border border-line bg-ink-soft/40 p-6 sm:p-8"
+          className="relative flex flex-col gap-4 rounded-2xl border border-line bg-ink-soft/40 p-5 sm:p-6"
         >
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-parchment-dim">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-sm text-parchment-dim">
               {form.name}
               <input
                 required
@@ -199,7 +182,7 @@ export function Contact({
               />
             </label>
 
-            <label className="flex flex-col gap-2 text-sm text-parchment-dim">
+            <label className="flex flex-col gap-1.5 text-sm text-parchment-dim">
               {form.company}
               <input
                 name="organization"
@@ -212,8 +195,8 @@ export function Contact({
             </label>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="flex flex-col gap-2 text-sm text-parchment-dim">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-sm text-parchment-dim">
               {form.email}
               <input
                 required
@@ -227,7 +210,7 @@ export function Contact({
               />
             </label>
 
-            <label className="flex flex-col gap-2 text-sm text-parchment-dim">
+            <label className="flex flex-col gap-1.5 text-sm text-parchment-dim">
               {form.phone}
               <input
                 type="tel"
@@ -249,13 +232,13 @@ export function Contact({
             onChange={setProjectType}
           />
 
-          <label className="flex flex-col gap-2 text-sm text-parchment-dim">
+          <label className="flex flex-col gap-1.5 text-sm text-parchment-dim">
             {form.message}
             <textarea
               required
               minLength={10}
               maxLength={contactLimits.message}
-              rows={5}
+              rows={3}
               name="message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -279,7 +262,10 @@ export function Contact({
             </label>
           </div>
 
-          <div ref={widgetRef} className="min-h-[65px]" />
+          {/* The widget's own height, reserved so the button does not jump
+              when it loads. With no key configured nothing renders here, and
+              an empty 65px band is 65px the form does not have to spend. */}
+          <div ref={widgetRef} className={turnstileSiteKey ? "min-h-[65px]" : undefined} />
 
           <div role="status" aria-live="polite" className="text-sm">
             {status.state === "success" ? (

@@ -282,7 +282,7 @@ export const en: Content = {
   },
 
   products: {
-    headline: "Products I've built.",
+    headline: "Products.",
     intro:
       "Alongside client work, I build my own digital products to solve specific problems.",
     cta: "See all products",
@@ -313,6 +313,22 @@ export const en: Content = {
           "Recipes suggested from what is already in the pantry",
           "Shopping lists integrated with the catalogue",
           "Prices, promotions and history across several Portuguese chains",
+        ],
+      },
+      simen: {
+        category: "Routines and play for families",
+        headline: "The evening routine and the day's activity, ready on the way in.",
+        problem:
+          "At 6pm, tired and with a child on your arm, every decision costs something: when the bath starts, what to do until dinner, which activity doesn't send you to the shops. The creche plan is forgotten on a piece of paper, and the ideas online call for materials the house doesn't have.",
+        valueProposition:
+          "For children aged 0 to 6, Simen proposes the evening routine with a duration on every step and anchored on bedtime, and one short activity a day, made with the materials already at home and aligned with the creche plan. When the day runs short it cuts optional steps instead of pushing sleep back: a calm companion, with no percentiles, scores or comparisons.",
+        features: [
+          "Evening routine with a duration per step, anchored on bedtime",
+          "One activity a day, step by step, built from the materials already at home",
+          "Creche plan read from text, a PDF or a photo, and confirmed by the family",
+          "Weekly plan proposed on Sunday, from the season, the forecast and the daylight",
+          "History of notes, milestones and screen-time trend, exportable for the paediatrician",
+          "Multitenant from day one: each family isolated, with row-level security on PostgreSQL",
         ],
       },
     },
@@ -401,10 +417,50 @@ export const en: Content = {
     cta: "Get in touch",
   },
 
+  sectionLabels: {
+    stack: "Stack",
+    founder: "Who is on the other side",
+    problems: "The starting point",
+    services: "What I do",
+    process: "How I work",
+    work: "Selected work",
+    products: "Own products",
+    faq: "Frequently asked",
+    contact: "Start a project",
+  },
+
+  faq: {
+    headline: "Straight answers.",
+    intro: "What people ask before we go ahead.",
+    items: [
+      {
+        question: "How does a project start?",
+        answer:
+          "It starts with a conversation about the problem, not about technology. Requirements, architecture and the technical approach are only defined once the business, the problem and the goals are clear.",
+      },
+      {
+        question: "Do you work with systems that are already running?",
+        answer:
+          "Yes. Much of the work is integration between systems that already exist, process automation and the evolution of applications in production — nothing has to be thrown away to improve what you have.",
+      },
+      {
+        question: "What happens after delivery?",
+        answer:
+          "Delivery is not the end. The last step of the process is to evolve: maintenance, improvements and new features as the business changes.",
+      },
+      {
+        question: "Who will be working on the project?",
+        answer:
+          "I will. I answer every enquiry personally and I am the one who builds the solution, so nothing is lost between the person who hears the problem and the person who writes the code.",
+      },
+    ],
+  },
+
   ui: {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     switchLanguage: "Change language",
+    scrollCue: "Scroll",
     backToServices: "All services",
     backToProjects: "All projects",
     backToProducts: "All products",
@@ -470,7 +526,7 @@ export const en: Content = {
     },
     products: {
       title: "Products",
-      description: "My own digital products: TradeFlow and DomiOS.",
+      description: "My own digital products: TradeFlow, DomiOS and Simen.",
     },
     about: {
       title: "About",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { ProjectsGrid } from "@/components/ProjectsGrid";
+import { OrbitGallery } from "@/components/OrbitGallery";
 import type { Locale } from "@/lib/content";
 import { staticPageMetadata } from "@/lib/metadata";
 
@@ -22,8 +22,11 @@ export default async function Page({
   setRequestLocale(locale);
 
   return (
-    <div className="pt-16">
-      <ProjectsGrid locale={locale} headingLevel="h1" />
-    </div>
+    <>
+      {/* The ring carries the page title and every card is a link, so it
+          is the index rather than a picture of one. */}
+      <OrbitGallery locale={locale} kind="work" headingLevel="h1" />
+
+    </>
   );
 }
