@@ -6,6 +6,7 @@ import Script from "next/script";
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { contactLimits, type ContactErrorCode } from "@/lib/contact-schema";
 import type { Content } from "@/lib/content";
+import { ContactDetails } from "./ContactDetails";
 import { Reveal } from "./Reveal";
 import { Select } from "./Select";
 
@@ -153,41 +154,12 @@ export function Contact({
         {page && (
         <Reveal>
           {/* The intro is said once, by the page header above. */}
-          <a
-            href={`mailto:${email}`}
-            className="underline-draw inline-block font-display text-2xl text-amber-soft sm:text-3xl"
-          >
-            {email}
-          </a>
-
-          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-parchment">
-            <a href={`tel:${phoneContact.tel}`} className="underline-draw tnum">
-              {phoneContact.display}
-            </a>
-            <span className="label -ml-3 text-parchment-dim">{contact.phoneNote}</span>
-            <a
-              href={phoneContact.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline-draw"
-            >
-              WhatsApp
-            </a>
-          </div>
-
-          <div className="mt-10 flex gap-6">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-draw text-sm text-parchment-dim hover:text-parchment"
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
+          <ContactDetails
+            email={email}
+            phone={phoneContact}
+            phoneNote={contact.phoneNote}
+            socials={socials}
+          />
         </Reveal>
         )}
 

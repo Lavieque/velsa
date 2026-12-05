@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { setRequestLocale } from "next-intl/server";
 import { Contact } from "@/components/Contact";
+import { ContactDetails } from "@/components/ContactDetails";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Magnetic } from "@/components/Magnetic";
@@ -76,9 +77,10 @@ export default async function Home({
         to do it put a navigation between the decision and the act; the form
         is short enough to stand right next to the sentence that earns it.
 
-        The button stays: the contact page has what this column cannot —
-        the address, the phone, the social accounts — and some readers would
-        rather write from their own mail client than into a form.
+        The direct ways of reaching me sit under the sentence, so a reader
+        who would rather call, message on WhatsApp or write from their own
+        mail client has them here, next to the form, instead of one page
+        further on.
       */}
       <section className="border-t border-line">
         <div className="shell grid items-start gap-x-16 gap-y-12 py-20 sm:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
@@ -91,6 +93,15 @@ export default async function Home({
               <p className="mt-6 max-w-[46ch] text-pretty leading-relaxed text-parchment-dim">
                 {content.ctaFinal.subhead}
               </p>
+            </Reveal>
+
+            <Reveal className="mt-10">
+              <ContactDetails
+                email={profile.email}
+                phone={profile.phone}
+                phoneNote={content.contact.phoneNote}
+                socials={profile.socials}
+              />
             </Reveal>
 
             <Reveal className="mt-11">
