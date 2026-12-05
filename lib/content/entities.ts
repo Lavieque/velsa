@@ -7,9 +7,9 @@ export const profile = {
   founderName: "Virgílio José",
   email: "geral@velsadigital.com",
   phone: {
-    display: "+351 935 759 681",
-    tel: "+351935759681",
-    whatsapp: "https://wa.me/351935759681",
+    display: "+351 912 250 143",
+    tel: "+351912250143",
+    whatsapp: "https://wa.me/351912250143",
   },
   socials: [
     {
